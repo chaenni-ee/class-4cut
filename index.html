@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>우리 반 네컷</title>
-<meta name="claude:search" content="학급용 인생네컷 포토부스 웹앱. 표지에서 촬영을 누르고 4컷·6컷 프레임을 골라 카메라로 찍은 뒤, 스티커·글자·펜으로 꾸며 이미지로 저장하거나 A4로 인쇄한다. 노란 바탕에 빨간 커튼 포토부스 그림. Class photo booth, four-cut photo strip maker.">
+<meta name="claude:search" content="학급용 인생네컷 포토부스 웹앱. 표지에서 촬영을 누르고 4컷·6컷 프레임을 골라 카메라로 찍은 뒤, 스티커·글자·펜으로 꾸며 이미지로 저장하거나 QR로 휴대폰에 받는다. 노란 바탕에 빨간 커튼 포토부스 그림. Class photo booth, four-cut photo strip maker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700&family=Jua&display=swap">
@@ -104,9 +104,7 @@ dialog .btn{font-size:18px;min-height:46px}dialog .btn:not(.go){background:var(-
 .done{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
 #res{display:block;margin:auto;max-width:100%;max-height:calc(100vh - 130px);box-shadow:0 10px 0 #2b181426}
 .act{display:grid;gap:22px;justify-items:start}
-#prev{height:190px;width:auto;max-width:100%;justify-self:start;background:#fff;box-shadow:0 4px 0 #2b181426;display:block}
 #msg{min-height:24px;font-weight:700}
-#sheet{display:none}
 @media(max-width:900px){
  .lays{grid-template-columns:repeat(3,minmax(0,1fr))}.lay .hold{height:170px}
  .deco{grid-template-columns:minmax(0,1fr);gap:16px}#cv{max-height:56vh}#stk{grid-template-columns:repeat(6,minmax(0,1fr));max-height:none}
@@ -120,8 +118,6 @@ dialog .btn{font-size:18px;min-height:46px}dialog .btn:not(.go){background:var(-
  .opts,.done,.booth{grid-template-columns:minmax(0,1fr)}#res{max-height:60vh}#stk{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){#flash.on{animation:none}}
-@page{size:A4 portrait;margin:0}
-@media print{html,body{height:auto;background:#fff}body>*:not(#sheet){display:none!important}#sheet{display:block;width:210mm;height:296mm}}
 </style></head><body>
 
 <section id="cover">
@@ -178,15 +174,10 @@ dialog .btn{font-size:18px;min-height:46px}dialog .btn:not(.go){background:var(-
  <main><div class="done"><img id="res" alt="완성된 네컷 사진">
   <div class="act"><h2>완성! 이제 가져가요</h2>
    <div class="row"><button class="btn go" id="b-save">이미지 저장</button><button class="btn" id="b-qr">QR로 휴대폰에 저장</button></div>
-   <div><h3>A4 한 장에 몇 장 넣을까요?</h3><div class="seg" id="per" role="group" aria-label="A4 한 장에 넣을 사진 수"></div></div>
-   <canvas id="prev" aria-label="A4 인쇄 미리보기"></canvas>
-   <button class="btn go" id="b-print">인쇄</button>
    <p id="msg" role="status"></p>
    <div><button class="btn" id="b-home">처음으로</button><p class="note gap" style="margin-top:10px">처음으로 가면 찍은 사진이 지워져요.<span id="qrnote"> 사진은 QR을 만들 때만 선생님 구글 계정에 최대 6시간 올라가요.</span></p></div>
   </div></div></main>
 </section>
-<img id="sheet" alt="">
-
 <dialog id="qrd" aria-labelledby="qrh"><h2 id="qrh">휴대폰으로 찍어 보세요</h2><canvas id="qrc" hidden></canvas><p id="qrm" role="status"></p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn go" id="qr-re" hidden>다시 시도</button><button class="btn" id="qr-x">닫기</button></div></dialog>
 
 <dialog id="setd" aria-labelledby="seth"><h2 id="seth">QR 저장 설정</h2>
@@ -2573,7 +2564,7 @@ let S={lay:'v4',col:0,cap:'우리 반 네컷',date:true,timer:5,mir:true,snd:tru
 try{Object.assign(S,JSON.parse(localStorage.getItem('class4cut')||'{}'))}catch{}
 if(!LAY[S.lay])S.lay='v4'; if(!COL[S.col])S.col=0;
 const keep=()=>{try{localStorage.setItem('class4cut',JSON.stringify(S))}catch{}};
-let shots=[],items=[],sel=-1,filter='o',tab='s',penC='#e23d2e',penW=12,per=2,step='cover';
+let shots=[],items=[],sel=-1,filter='o',tab='s',penC='#e23d2e',penW=12,step='cover';
 const L=()=>LAY[S.lay], N=()=>L().c*L().r, full=()=>shots.filter(Boolean).length===N();
 const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 
@@ -2813,12 +2804,12 @@ addEventListener('keydown',e=>{if(e.target.matches?.('input[type=text]'))return;
  const m={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]}[e.key];if(m&&e.target==cv){e.preventDefault();save();o.x+=m[0];o.y+=m[1];draw()}});
 $('b-done').onclick=()=>go('done');
 
-/* ---------- 저장과 인쇄 ---------- */
+/* ---------- 저장 ---------- */
 let out=null,url=null,dl=null;
-if(framed){$('b-print').textContent='인쇄용 PDF 저장';window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{})}
+if(framed){window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{})}
 const blob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-async function finish(){$('msg').textContent='사진을 만들고 있어요.';$('res').hidden=true;const bs=['b-save','b-qr','b-print'].map($);for(const b of bs)b.disabled=true;
- qrLink='';const z=size(L());await Promise.race([loadFont(S.cap+today()),wait(3000)]);const c=mk(z.W,z.H);render(c.getContext('2d'));out=c;preview();
+async function finish(){$('msg').textContent='사진을 만들고 있어요.';$('res').hidden=true;const bs=['b-save','b-qr'].map($);for(const b of bs)b.disabled=true;
+ qrLink='';const z=size(L());await Promise.race([loadFont(S.cap+today()),wait(3000)]);const c=mk(z.W,z.H);render(c.getContext('2d'));out=c;
  const b=await blob(c,'image/png');if(out!=c)return;c.b=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('res').src=url;$('res').hidden=false;for(const x of bs)x.disabled=false;$('msg').textContent=''}
 /* ---------- QR 저장: 선생님 Apps Script로 보내고 받은 번호로 QR을 만든다 ---------- */
 let qrLink='';
@@ -2843,27 +2834,13 @@ $('set-ok').onclick=async()=>{const u=$('qurl').value.trim(),m=$('setm');if(!u){
  m.textContent='연결을 확인하고 있어요.';$('set-ok').disabled=true;
  try{const a=await call(u);if(a.app!='class4cut')throw 0;S.qr=u;keep();qrLink='';m.textContent='연결됐어요. 이제 저장 화면에서 QR을 만들 수 있어요.'}catch{m.textContent='연결하지 못했어요. 액세스 권한이 "모든 사용자"인지, 코드를 저장한 뒤 배포했는지 확인해 주세요.'}$('set-ok').disabled=false};
 if(framed)$('b-set').hidden=$('b-qr').hidden=$('qrnote').hidden=true;else if(QR_SERVER)$('b-set').hidden=true;
-function sheet(n){const PW=1654,PH=2339,m=80,gp=40,c=mk(PW,PH),g=c.getContext('2d');fill(g,'#fff',0,0,PW,PH);let best={k:0};
- for(let cols=1;cols<=n;cols++){if(n%cols)continue;const rows=n/cols;for(const rot of[0,1]){const w=rot?out.height:out.width,h=rot?out.width:out.height;const k=Math.min((PW-2*m-(cols-1)*gp)/cols/w,(PH-2*m-(rows-1)*gp)/rows/h);if(k>best.k)best={k,cols,rows,rot,w:w*k,h:h*k}}}
- const{k,cols,rows,rot,w,h}=best,x0=(PW-cols*w-(cols-1)*gp)/2,y0=(PH-rows*h-(rows-1)*gp)/2;g.imageSmoothingQuality='high';
- for(let i=0;i<n;i++){const x=x0+(i%cols)*(w+gp),y=y0+(i/cols|0)*(h+gp);g.save();g.translate(x+w/2,y+h/2);if(rot)g.rotate(Math.PI/2);g.drawImage(out,-out.width*k/2,-out.height*k/2,out.width*k,out.height*k);g.restore();g.strokeStyle='#ccc';g.lineWidth=2;g.strokeRect(x,y,w,h)}
- return c}
-function preview(){$('per').innerHTML=[1,2,4].map(n=>`<button data-n="${n}" aria-pressed="${n==per}">${n}장</button>`).join('');const s=sheet(per),p=$('prev');p.width=414;p.height=585;p.getContext('2d').drawImage(s,0,0,414,585)}
-$('per').onclick=e=>{if(e.target.dataset.n){per=+e.target.dataset.n;preview()}};
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`};
 async function give(data,filename){
  if(framed){if(!dl){$('msg').textContent='이 화면에서는 저장할 수 없어요. 완성된 사진을 길게 누르거나 오른쪽 클릭해서 저장해 주세요.';return}
   try{await dl.save({filename,data});$('msg').textContent='저장했어요.'}catch{$('msg').textContent='저장이 취소됐어요. 다시 누르면 저장할 수 있어요.'}return}
  const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);$('msg').textContent='다운로드 폴더에 저장했어요.'}
 $('b-save').onclick=()=>out?.b&&give(out.b,`우리반네컷_${stamp()}.png`);
-async function pdf(c){const j=new Uint8Array(await(await blob(c,'image/jpeg',.93)).arrayBuffer()),E=new TextEncoder,parts=[],off=[];let n=0;const w=x=>{x=typeof x=='string'?E.encode(x):x;parts.push(x);n+=x.length};
- const obj=(i,s)=>{off[i]=n;w(`${i} 0 obj\n${s}\nendobj\n`)},d='q 595 0 0 842 0 0 cm /I Do Q';
- w('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>');obj(4,`<</Length ${d.length}>>stream\n${d}\nendstream`);
- off[5]=n;w(`5 0 obj\n<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`);w(j);w('\nendstream\nendobj\n');
- const x=n;w(`xref\n0 6\n0000000000 65535 f \n${[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-$('b-print').onclick=async()=>{if(!out)return;const c=sheet(per);if(framed)return give(await pdf(c),`우리반네컷_인쇄_${stamp()}.pdf`);
- const i=$('sheet');i.src=c.toDataURL('image/jpeg',.93);await i.decode().catch(()=>{});window.print()};
-$('b-home').onclick=()=>{out=null;qrLink='';$('sheet').removeAttribute('src');$('res').removeAttribute('src');if(url)URL.revokeObjectURL(url);url=null;$('prev').width=0;go('cover')};
+$('b-home').onclick=()=>{out=null;qrLink='';$('res').removeAttribute('src');if(url)URL.revokeObjectURL(url);url=null;go('cover')};
 
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.activeElement?.type=='text')return;if(step=='frame')drawFrame();if(step=='shoot'){sizeStage();if(!busy)drawStrip()}if(step=='deco')draw()},150)});
 $('ttl').textContent=S.cap||'우리 반 네컷';
